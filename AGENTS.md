@@ -41,6 +41,14 @@ Questo file definisce le regole operative da seguire durante lo sviluppo di True
 - Mantenere aggiornati `README.md`, `ISTRUZIONI.md`, `INSTRUCTIONS.md`, `SECURITY_MODEL.md`, `MAP.md`, `AGENTS.md` e `PLAN.md`; aggiornare `AGENTS.md` quando cambiano le regole operative e gli altri documenti secondo il comportamento modificato.
 - Preferire verifiche locali proporzionate; limitare push intermedi e avvii GitHub Actions non necessari.
 
+## Skill Codex
+
+Quando disponibili, usare le skill HOME per la manutenzione di True Drawing.
+
+- `$documentazione-progetto` per README e manuali. Seguire [Ruolo dei documenti](#ruolo-dei-documenti-richiesta-del-progettista-2026-10-03) e tenere versione e cronologia delle milestone nei documenti operativi.
+- `$autorizzazioni-progetto` per consenso, invio di contenuti a servizi esterni e cancellazioni. Applicare le conferme previste da questo repository.
+- `$github-home` per identità e verifiche Git comuni. Per revisione, CI, checkpoint e release seguire le regole di questo file, di `PLAN.md` e di `STARTUP_PREFERENCES.md`.
+
 ## Ruolo dei documenti (richiesta del progettista, 2026-10-03)
 
 - `ISTRUZIONI.md` e `INSTRUCTIONS.md` sono manuali utente IT/EN equivalenti: funzioni, procedure, esempi, troubleshooting e informazioni utili a chi usa il programma. Organizzarli per argomento, con le etichette dell'app corrente.
