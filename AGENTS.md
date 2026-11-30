@@ -29,7 +29,7 @@ Questo file definisce le regole operative da seguire durante lo sviluppo di True
 ## Regole generali
 
 - Applicare anche `STARTUP_PREFERENCES.md`: `M<n>` indica una milestone eseguibile, `C<n>` una milestone chiusa e `P<n>` un'attivita' fuori dal piano corrente. Eseguire le `M` in ordine numerico.
-- Prima di qualsiasi operazione Git o GitHub verificare autore `gloutchov <gloutchov@gmail.com>` e account GitHub autenticato `gloutchov`; fermarsi se l'identita' non e' verificabile.
+- Prima di qualsiasi operazione Git o GitHub verificare autore `gloutchov <48152702+gloutchov@users.noreply.github.com>` e account GitHub autenticato `gloutchov`; fermarsi se l'identita' non e' verificabile.
 - Sviluppare sempre su un branch dedicato alla milestone: `milestone/<numero>-<slug>`.
 - Non fare merge su `main` finche' implementazione, test, documentazione e CI non sono verificati.
 - Richiedere l'avallo esplicito del progettista prima del merge; dopo il merge creare un tag annotato univoco `milestone/C<numero>` sul commit finale di `main`, pubblicarlo e verificarlo sul remoto prima di iniziare la milestone successiva.

@@ -40,7 +40,7 @@ Le priorita' sono:
 - Aggiornare `MAP.md` quando vengono aggiunti, rimossi o spostati moduli rilevanti.
 - Continuare a distribuire artifact non firmati finche' non sono disponibili credenziali di firma Windows/macOS e notarizzazione Apple.
 - Usare `M<n>` per le milestone in programma, `C<n>` per quelle chiuse e `P<n>` per le idee fuori dal piano esecutivo. Eseguire le `M` in ordine numerico.
-- Prima di ogni operazione Git/GitHub verificare autore `gloutchov <gloutchov@gmail.com>` e account GitHub `gloutchov`.
+- Prima di ogni operazione Git/GitHub verificare autore `gloutchov <48152702+gloutchov@users.noreply.github.com>` e account GitHub `gloutchov`.
 - Per questa esecuzione il progettista ha autorizzato commit, merge, tag, push e rimozione dei branch senza controllo preventivo. Dopo il merge creare e verificare sul remoto il tag annotato `milestone/C<n>`; senza tale checkpoint la milestone seguente non inizia.
 
 ## Verifica minima per ogni milestone
