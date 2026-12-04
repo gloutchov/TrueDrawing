@@ -5,14 +5,14 @@ Questo file definisce le regole operative da seguire durante lo sviluppo di True
 ## Stato corrente
 
 - Ultima milestone completata: C34 - Aggiornamento Electron e allineamento React.
-- Ultima patch applicativa completata: `1.12.4` - Electron fissato a `45.4.1`.
-- Versione sorgente: `1.12.4`; release GitHub pubblicata: `v1.12.4` dal 23/11/2026. Gli aggiornamenti successivi su `main` non sono ancora distribuiti.
+- Patch applicativa precedente: `1.12.4` - Electron fissato a `45.4.1`.
+- Versione sorgente: `1.12.5`. Le pubblicazioni e i pacchetti sono elencati nelle [GitHub Releases](https://github.com/gloutchov/TrueDrawing/releases).
 - Branch stabile: `main`.
 - Milestone corrente: nessuna; C34 completata con CI e checkpoint verificati nel processo di chiusura.
 - Patch Electron: PR #48 integrata e release `v1.12.4` pubblicata; PR Dependabot #44 chiusa come superata.
 - Manutenzione successiva: PR #45 (Lucide), #46 (toolchain), #43 (GitHub Actions) e #49 (landing) integrate su `main`; nessuna nuova release binaria.
 - Manutenzione Dependabot #52/#53: Lucide `1.79.0`, Vitest `5.1.2`, typescript-eslint `8.74.0`, tipi Node `26.6.11` e React `19.3.3`. Il peer TypeScript resta `>=4.8.4 <6.1.0`.
-- Prossima release: il progettista ha deciso il 24/11/2026 di attendere ulteriori fix prima di pianificare una nuova pubblicazione. Questo allineamento documentale non cambia versione o tag.
+- Patch di sicurezza `1.12.5`: override mirati per `tar` e `minimatch` nella toolchain `electron-builder` e aggiornamento di `joi` nel lockfile. La prova manuale di installazione e avvio su Windows x64 è rimandata e va indicata nelle note di release.
 - Ultimo branch milestone completato: `milestone/34-dependency-maintenance`.
 - Ultimo branch patch applicativa completato: `patch/1.12.4-electron-45-4-1`.
 - Verifica patch `v1.12.4`: CI PR #48 `45171501223`, CI `main` `45171579681` e workflow Release `45171851524` verdi. Le note pubblicate riportano lint, 130 test, build e smoke Linux; gli installer Windows/macOS non sono stati provati manualmente.
@@ -24,7 +24,7 @@ Questo file definisce le regole operative da seguire durante lo sviluppo di True
 - Verifica patch `v1.0.3`: `npm run lint`, `npm run test` (39 test) e `npm run build` verdi; verifica manuale completata.
 - Verifica C12: PR #12 con CI run `36323912210` e `main` con run `36325069504` verdi; `npm run lint`, `npm run test` (41 test), `npm run build` e smoke test Electron chiaro/scuro verdi. Checkpoint `milestone/C12` e tag `v1.1.0` verificati sul commit finale remoto di `main`.
 - Verifica C13: PR #13 con CI run `36333336031` verde; `npm run lint`, `npm run test` (49 test), `npm run build` e smoke test Electron chiaro/scuro verdi. Checkpoint `milestone/C13`, tag `v1.2.0`, CI `main` e workflow release verificati in chiusura.
-- Release GitHub corrente: `v1.12.4`, 10 asset Windows x64/macOS arm64 non firmati, note bilingui e manifest SHA-256. Tag sul commit `f797e01e8a1c2888bca51b2d12e7e1bf3c1ea4a3`: non spostarlo.
+- Release precedente `v1.12.4` con 10 asset Windows x64/macOS arm64 non firmati, note bilingui e manifest SHA-256. Tag sul commit `f797e01e8a1c2888bca51b2d12e7e1bf3c1ea4a3`: non spostarlo.
 - Firma release: non sono disponibili credenziali o certificati per firmare Windows o macOS; le release saranno distribuite non firmate via GitHub e la documentazione deve indicare gli avvisi di sicurezza attesi dei sistemi operativi.
 
 ## Regole generali

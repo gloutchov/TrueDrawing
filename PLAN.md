@@ -2,17 +2,17 @@
 
 ## Stato attuale
 
-True Drawing ha completato C34 alla versione `1.12.3`; la successiva patch Electron `45.4.1` e' distribuita nella release Windows/macOS `v1.12.4`, pubblicata il 2026-11-23. Le PR #45/#46 (dipendenze), #43 (GitHub Actions) e #49 (landing) sono integrate su `main` dopo il tag e non sono ancora distribuite. Il 2026-11-24 il progettista ha deciso di attendere ulteriori fix prima della prossima release; la versione sorgente resta `1.12.4`.
+True Drawing ha completato C34 alla versione `1.12.3`. La release Windows/macOS `v1.12.4`, pubblicata il 2026-11-23, ha distribuito la patch Electron `45.4.1`. La patch `1.12.5` include gli aggiornamenti successivi di `main` e corregge le segnalazioni sulle dipendenze della toolchain.
 
 Le prove confermate dal progettista su Windows e macOS restano riferite a `v1.12.3`: sul Mac il 2026-11-20 risultano superati avvio, disegno, generazione immagine e tutti i test manuali 1-5 descritti sotto. Gli installer Windows/macOS di `v1.12.4` sono stati costruiti dal workflow, ma le note pubblicate non riportano prove manuali su quelle piattaforme. La prova con tavoletta resta non eseguita per mancanza del dispositivo. C33 ha introdotto la conferma nativa di chiusura; C29-C32 hanno riordinato sidebar, manuali, README e landing.
 
-- Versione sorgente su `main`: `1.12.4`, con aggiornamenti successivi alla release ancora non distribuiti.
+- Versione sorgente: `1.12.5`.
 - Branch stabile: `main`.
 - Ultima milestone completata: `C34 - Aggiornamento Electron e allineamento React`.
-- Ultima patch applicativa completata: `v1.12.4 - Electron 45.4.1`, PR #48 integrata; PR Dependabot #44 chiusa come superata.
+- Patch applicativa precedente: `v1.12.4 - Electron 45.4.1`, PR #48 integrata; PR Dependabot #44 chiusa come superata.
 - Ultima manutenzione documentale: allineamento alla release pubblicata e alle PR integrate, senza modifica della versione o nuova pubblicazione binaria.
-- Release GitHub corrente: [`v1.12.4`](https://github.com/gloutchov/TrueDrawing/releases/tag/v1.12.4), pubblicata con 10 asset Windows x64/macOS arm64 non firmati, note bilingui e manifest SHA-256.
-- Prossima release: rinviata in attesa di ulteriori fix, su decisione del progettista del 2026-11-24.
+- Release precedente: [`v1.12.4`](https://github.com/gloutchov/TrueDrawing/releases/tag/v1.12.4), pubblicata con 10 asset Windows x64/macOS arm64 non firmati, note bilingui e manifest SHA-256.
+- Patch di sicurezza `v1.12.5`: pacchetti Windows x64 e macOS arm64 dal workflow Release e verifica manuale Windows rimandata su indicazione del progettista.
 - Milestone corrente in sviluppo: nessuna; C34 completata.
 
 ## Obiettivo della fase post release
@@ -879,6 +879,14 @@ The patch combines the Lucide, Vitest, typescript-eslint, Node types and React t
 Su macOS con Node 24 sono passati installazione da lockfile, lint, 130 test e build.
 
 On macOS with Node 24, the lockfile install, lint, all 130 tests and the build passed.
+
+## Patch 1.12.5 - Dipendenze di sviluppo e packaging (2026-12-04)
+
+Il branch `patch/1.12.5-build-dependency-security` prepara la release `v1.12.5`. Gli override per i major interessati nella toolchain `electron-builder` selezionano `tar 8.1.2` al posto del major 7 e `minimatch 11.0.10` al posto dei major 9 e 10. `joi 18.3.2` rientra nell’intervallo già richiesto da `wait-on`. La patch comprende `cross-spawn 7.1.2` dalla PR #54 e mantiene Electron a `45.4.1`.
+
+Installazione da lockfile e audit completo passano con Node 22/npm 10 e Node 24/npm 11, con zero vulnerabilità rilevate. Con Node 22 sono passati lint, 130 test e build. I pacchetti macOS arm64 ZIP e DMG sono stati generati e verificati. Dopo il packaging, quando npm 10 ricostruisce l’albero dal disco, `npm ls --all` può riportare `ELSPROBLEMS` per il range originale di `minimatch` di `@electron/universal`. L’installazione pulita e il packaging con lo stesso grafo vanno a buon fine. Il workflow Release costruirà e pubblicherà gli asset Windows x64 e macOS arm64 dal tag `v1.12.5`, con i manifest SHA-256. La prova manuale di installazione e avvio su Windows verrà eseguita appena possibile dal progettista. Le [note bilingui](docs/release-notes/v1.12.5.md) riportano il rinvio.
+
+The `v1.12.5` patch updates development and packaging dependencies. Overrides limited to the affected major ranges select `tar 8.1.2` and `minimatch 11.0.10` in the `electron-builder` toolchain. The lockfile resolves `joi 18.3.2` within the range already accepted by `wait-on`. The release also includes PR #54's `cross-spawn 7.1.2` update. The [release notes](docs/release-notes/v1.12.5.md) record the deferred manual Windows installation and launch test.
 
 ## Registro avanzamento
 
