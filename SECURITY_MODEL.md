@@ -2,7 +2,7 @@
 
 ## Italiano
 
-Versione sorgente: `1.12.4` (release GitHub pubblicata: `v1.12.4`; aggiornamenti successivi su `main` non ancora distribuiti)
+Versione sorgente `1.12.5`. I pacchetti disponibili sono elencati nelle [GitHub Releases](https://github.com/gloutchov/TrueDrawing/releases).
 
 Questo documento descrive il modello di sicurezza previsto per True Drawing. Nella versione corrente Electron usa `contextIsolation`, `nodeIntegration` disattivata nel renderer, preload dedicato per esporre solo API IPC controllate, sandbox renderer attiva, Content Security Policy, generazione immagine e salvataggi eseguiti dal main process senza accesso diretto del renderer a filesystem o storage segreti.
 
@@ -56,7 +56,9 @@ Il completamento del salvataggio confronta il documento corrente con quello real
 
 ### Distribuzione
 
-Il sorgente e la release pubblicata `v1.12.4` usano Electron `45.4.1`, fissato senza intervallo, e React/React DOM `19.3.1`. La release e' pubblicata dal 23/11/2026 sul commit `f797e01e8a1c2888bca51b2d12e7e1bf3c1ea4a3`, con 10 asset Windows x64/macOS arm64 e workflow Release `45171851524` verde. Le [note pubblicate](docs/release-notes/v1.12.4.md) riportano lint, 130 test, build e smoke del pacchetto Linux; gli installer Windows/macOS sono stati costruiti dal workflow ma non provati manualmente. Il confronto documentale degli otto hash nelle note con i digest esposti da GitHub non costituisce un download o una prova dei pacchetti.
+La patch `1.12.5` corregge dipendenze transitive di sviluppo e packaging. Gli override selezionati per major sostituiscono `tar` 7 con `8.1.2` e `minimatch` 9 e 10 con `11.0.10`. Il lockfile include anche `joi 18.3.2` tramite `wait-on` e `cross-spawn 7.1.2` dalla PR #54. Le occorrenze dei major interessati sono nella toolchain di packaging. Le [note di release](docs/release-notes/v1.12.5.md) indicano le verifiche eseguite e il rinvio della prova manuale Windows.
+
+Il sorgente `1.12.5` e la release precedente `v1.12.4` usano Electron `45.4.1`, fissato senza intervallo, e React/React DOM `19.3.1`. La release e' pubblicata dal 23/11/2026 sul commit `f797e01e8a1c2888bca51b2d12e7e1bf3c1ea4a3`, con 10 asset Windows x64/macOS arm64 e workflow Release `45171851524` verde. Le [note pubblicate](docs/release-notes/v1.12.4.md) riportano lint, 130 test, build e smoke del pacchetto Linux; gli installer Windows/macOS sono stati costruiti dal workflow ma non provati manualmente. Il confronto documentale degli otto hash nelle note con i digest esposti da GitHub non costituisce un download o una prova dei pacchetti.
 
 Le verifiche precedenti restano riferite a `v1.12.3` con Electron `45.1.0`: isolamento del contesto, sandbox e preload controllato verificati sul pacchetto Windows x64; avvio Windows confermato dal progettista il 2026-11-18. Il 2026-11-20 ha inoltre confermato sulla release `v1.12.3` scaricata sul Mac avvio, disegno, generazione immagine e tutti i test manuali 1-5: chiusura con protezione delle modifiche tramite finestra/menu/Dock, salvataggio e riapertura, export PNG/WebP, avvio da Applicazioni e leggibilita' dei dialoghi IT/EN chiaro/scuro. Le selezioni dei dialoghi sono simulate nei controlli automatici; il riscontro manuale macOS comprende Annulla/Escape, rinuncia esplicita e chiusura dopo salvataggio. Tavoletta/penna e pressione non verificate per mancanza del dispositivo.
 
@@ -105,7 +107,7 @@ La UI esplicita l'uso del fallback safeStorage. In Linux la protezione dipende d
 
 ## English
 
-Source version: `1.12.4` (published GitHub release: `v1.12.4`; subsequent updates on `main` are not yet distributed)
+Source version `1.12.5`. Available packages are listed in [GitHub Releases](https://github.com/gloutchov/TrueDrawing/releases).
 
 This document describes the planned security model for True Drawing. The current version uses Electron with `contextIsolation`, disabled renderer `nodeIntegration`, a dedicated preload exposing only controlled IPC APIs, renderer sandboxing, Content Security Policy, and image generation and saves handled by the main process with no direct renderer access to filesystem or secret storage.
 
@@ -159,7 +161,9 @@ Save completion compares the current document with the one actually saved: edits
 
 ### Distribution
 
-Both the source and published `v1.12.4` release use Electron `45.4.1`, pinned without a range, and React/React DOM `19.3.1`. The release was published on 2026-11-23 from commit `f797e01e8a1c2888bca51b2d12e7e1bf3c1ea4a3`, with 10 Windows x64/macOS arm64 assets and successful Release workflow `45171851524`. The [published notes](docs/release-notes/v1.12.4.md) report lint, 130 tests, build and a Linux package smoke test; Windows/macOS installers were built by the workflow but not manually tested. Comparing the eight hashes in those notes with GitHub's asset digests is a documentation check, not a package download or execution test.
+The `1.12.5` patch addresses transitive development and packaging dependencies. Overrides limited to the affected major ranges replace `tar` 7 with `8.1.2` and `minimatch` 9 and 10 with `11.0.10`. The lockfile also resolves `joi 18.3.2` through `wait-on` and includes `cross-spawn 7.1.2` from PR #54. The affected major versions occur in the packaging toolchain. The [release notes](docs/release-notes/v1.12.5.md) record the completed checks and the deferred manual Windows test.
+
+Both the `1.12.5` source and the previous `v1.12.4` release use Electron `45.4.1`, pinned without a range, and React/React DOM `19.3.1`. The release was published on 2026-11-23 from commit `f797e01e8a1c2888bca51b2d12e7e1bf3c1ea4a3`, with 10 Windows x64/macOS arm64 assets and successful Release workflow `45171851524`. The [published notes](docs/release-notes/v1.12.4.md) report lint, 130 tests, build and a Linux package smoke test; Windows/macOS installers were built by the workflow but not manually tested. Comparing the eight hashes in those notes with GitHub's asset digests is a documentation check, not a package download or execution test.
 
 Earlier checks remain specific to `v1.12.3` with Electron `45.1.0`: context isolation, sandboxing and the controlled preload were verified in the Windows x64 package, and the maintainer confirmed Windows launch on 2026-11-18. On 2026-11-20 they also confirmed launch, drawing, image generation and all five manual checks on the downloaded `v1.12.3` release on Mac: closing with unsaved-change protection through the window/menu/Dock, save and reopen, PNG/WebP export, launch from Applications and readable Italian/English dialogs in light/dark themes. Automated checks simulate dialog selections; the manual macOS report covers Cancel/Escape, explicit discard and closing after saving. Tablet/pen and pressure input were not tested because the device is unavailable.
 
