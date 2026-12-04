@@ -821,7 +821,7 @@ Release `v1.12.4` is published from the existing tag at `f797e01e8a1c2888bca51b2
 
 Le PR [#45](https://github.com/gloutchov/TrueDrawing/pull/45) e [#46](https://github.com/gloutchov/TrueDrawing/pull/46) sono integrate su `main` dopo il tag `v1.12.4`. Il [confronto con la release](https://github.com/gloutchov/TrueDrawing/compare/v1.12.4...main) comprende gli aggiornamenti seguenti, assenti dai pacchetti gia' pubblicati:
 
-| Dipendenza | Nel tag v1.12.4 | Su main |
+| Dipendenza | Nel tag v1.12.4 | Dopo #45/#46 |
 | --- | --- | --- |
 | lucide-react | 1.48.0 | 1.73.0 |
 | @vitejs/plugin-react | 6.1.2 | 6.3.0 |
@@ -869,6 +869,16 @@ AGENTS, PLAN, MAP e modello di sicurezza IT/EN distinguono versione sorgente, pa
 Verifiche locali aggiuntive: `npm run lint`, `npm run test` (130 test) e `npm run build` verdi. Controllati link locali e blocchi Markdown, tutte le otto righe della tabella dipendenze contro i lockfile del tag e di main, identita' delle note archiviate rispetto a quelle pubblicate e `git diff --check`. Nessuno smoke desktop aggiuntivo per questa modifica esclusivamente documentale.
 
 The maintainer decided to wait for further fixes before another release. Operational documents and the bilingual security model now distinguish published `v1.12.4` packages from subsequent source updates and retain the limits of version-specific testing. Existing published notes are archived in the repository; application version, tags, release assets and user-facing behaviour are unchanged. Local lint, all 130 tests, build and documentation consistency checks pass; no additional desktop smoke test is required for this documentation-only change.
+
+## Manutenzione dipendenze - PR #52 e #53 (2026-12-04)
+
+Le PR [#52](https://github.com/gloutchov/TrueDrawing/pull/52) e [#53](https://github.com/gloutchov/TrueDrawing/pull/53) aggiornano Lucide a `1.79.0`, Vitest a `5.1.2`, typescript-eslint a `8.74.0`, i tipi Node a `26.6.11` e i tipi React a `19.3.3`. Il branch `patch/dependabot-52-53` combina i due aggiornamenti conservando i commit Dependabot. TypeScript resta `6.0.3` entro il peer `>=4.8.4 <6.1.0`. La versione sorgente è `1.12.4`.
+
+The patch combines the Lucide, Vitest, typescript-eslint, Node types and React types updates from #52 and #53 and preserves the Dependabot commits. The updated toolchain still accepts TypeScript `6.0.3` through its `>=4.8.4 <6.1.0` peer range. The source version is `1.12.4`.
+
+Su macOS con Node 24 sono passati installazione da lockfile, lint, 130 test e build.
+
+On macOS with Node 24, the lockfile install, lint, all 130 tests and the build passed.
 
 ## Registro avanzamento
 
