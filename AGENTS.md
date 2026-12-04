@@ -11,6 +11,7 @@ Questo file definisce le regole operative da seguire durante lo sviluppo di True
 - Milestone corrente: nessuna; C34 completata con CI e checkpoint verificati nel processo di chiusura.
 - Patch Electron: PR #48 integrata e release `v1.12.4` pubblicata; PR Dependabot #44 chiusa come superata.
 - Manutenzione successiva: PR #45 (Lucide), #46 (toolchain), #43 (GitHub Actions) e #49 (landing) integrate su `main`; nessuna nuova release binaria.
+- Manutenzione Dependabot #52/#53: Lucide `1.79.0`, Vitest `5.1.2`, typescript-eslint `8.74.0`, tipi Node `26.6.11` e React `19.3.3`. Il peer TypeScript resta `>=4.8.4 <6.1.0`.
 - Prossima release: il progettista ha deciso il 24/11/2026 di attendere ulteriori fix prima di pianificare una nuova pubblicazione. Questo allineamento documentale non cambia versione o tag.
 - Ultimo branch milestone completato: `milestone/34-dependency-maintenance`.
 - Ultimo branch patch applicativa completato: `patch/1.12.4-electron-45-4-1`.

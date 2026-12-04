@@ -240,7 +240,7 @@ truedrawing/
 - Ultima milestone completata: C34 - Aggiornamento Electron e allineamento React.
 - Milestone corrente: nessuna; C34 completata.
 - Stato milestone: checkpoint `milestone/C34` e tag `v1.12.3` invariati sul commit `9f9c2cc7fa2915593e13103c0c87458b23e813c0`; la successiva patch Electron e' distribuita con `v1.12.4`.
-- Dipendenze correnti su `main`: Electron `45.4.1` esatto, React/React DOM `19.3.1`, Lucide `1.73.0`, Vite `8.3.8`, Vitest `5.1.0`, typescript-eslint `8.72.2`, electron-builder `26.18.0`; struttura e responsabilita' dei moduli invariate. Nessun modulo nativo dell'app.
+- Dipendenze correnti su `main`: Electron `45.4.1` esatto, React/React DOM `19.3.1`, Lucide `1.79.0`, Vite `8.3.8`, Vitest `5.1.2`, typescript-eslint `8.74.0`, electron-builder `26.18.0`; struttura e responsabilita' dei moduli invariate. Nessun modulo nativo dell'app.
 - Differenze dalla release: `v1.12.4` contiene Lucide `1.48.0`, Vite `8.3.5` e Vitest `5.0.5`; le PR #45/#46 (dipendenze), #43 (workflow) e #49 (landing) sono successive al tag. Il 24/11/2026 il progettista ha deciso di attendere ulteriori fix prima di una nuova release.
 - Release Windows/macOS: distribuzione via GitHub senza firma codice o notarizzazione finche' non saranno disponibili credenziali dedicate; la documentazione utente segnala gli avvisi SmartScreen/Gatekeeper attesi.
 - Skeleton Electron/Vite/React implementato.
