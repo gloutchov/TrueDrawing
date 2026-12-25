@@ -199,7 +199,7 @@ truedrawing/
 |       |   CI: checkout/setup-node v7, Node 22 e cache npm; installazione dipendenze, documenti obbligatori, lint, test e build.
 |       |
 |       +-- release.yml
-|           Release manuale con checkout/setup-node v7 e Node 22: validazione tag/versione, lint, test, build, creazione note release, package Windows/macOS, checksum SHA-256 e upload diretto degli asset non firmati sulla release GitHub.
+|           Release manuale con azioni fissate a SHA e Node 22: validazione tag/versione, lint, test e build in sola lettura; creazione note release, package Windows/macOS in sola lettura, checksum SHA-256 e trasferimento degli asset non firmati a job Ubuntu di pubblicazione separati.
 |
 +-- README.md
 |   Presentazione bilingue del prodotto: funzioni, download, uso rapido, architettura, privacy, sviluppo e documenti collegati; senza numeri di release o cronologie.
@@ -274,7 +274,7 @@ truedrawing/
 - Autosave temporizzato in `userData`, recupero ultimo autosave disponibile ed export PNG/WebP.
 - CSP e sandbox renderer configurati.
 - UI modulare presente per canvas, strumenti, inspector, layer e settings.
-- Workflow CI presente; workflow release Windows/macOS manuale consolidato con validazione tag/versione, note release, checksum e upload diretto asset.
+- Workflow CI presente; workflow release Windows/macOS manuale con validazione tag/versione, note release, checksum e upload asset da job separati con permessi minimi.
 - Landing page statica in `docs/` completata con asset reali, lingua IT/EN, layout responsive, dominio canonico `https://truedrawing.glaucosilvestri.it/` e link al sito principale.
 - Build renderer configurata con asset relativi, cosi' i pacchetti Electron installati caricano correttamente JavaScript e CSS da `file://`.
 - Tema scuro corretto nei dialog Stile e Redraw automatico per mantenere leggibili preset e checkbox.
