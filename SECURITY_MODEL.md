@@ -2,7 +2,7 @@
 
 ## Italiano
 
-Versione sorgente `1.12.5`. I pacchetti disponibili sono elencati nelle [GitHub Releases](https://github.com/gloutchov/TrueDrawing/releases).
+Versione sorgente `1.12.6`. I pacchetti disponibili sono elencati nelle [GitHub Releases](https://github.com/gloutchov/TrueDrawing/releases).
 
 Questo documento descrive il modello di sicurezza previsto per True Drawing. Nella versione corrente Electron usa `contextIsolation`, `nodeIntegration` disattivata nel renderer, preload dedicato per esporre solo API IPC controllate, sandbox renderer attiva, Content Security Policy, generazione immagine e salvataggi eseguiti dal main process senza accesso diretto del renderer a filesystem o storage segreti.
 
@@ -55,6 +55,8 @@ Il veto `beforeunload` del renderer per documenti modificati e' gestito nel main
 Il completamento del salvataggio confronta il documento corrente con quello realmente salvato: modifiche eseguite durante l'attesa restano non salvate. Annullamento, errori e autosave non autorizzano la perdita di dati. La rinuncia esplicita puo' comunque perdere modifiche non incluse nell'ultimo salvataggio; l'autosave non garantisce il recupero di quelle piu' recenti.
 
 ### Distribuzione
+
+La manutenzione `1.12.6` aggiorna Electron a `45.8.2` e le dipendenze di interfaccia e sviluppo. Gli override mirati mantengono gli intervalli compatibili di semver (5.7.3/6.3.2/7.8.6), tar 8.2.2, minimatch 11.0.31 e js-yaml 4.3.3; audit completo locale zero, senza eccezioni. Nessuna modifica a IPC, rete, segreti o formato dei progetti. I controlli del pacchetto macOS e i limiti Windows sono descritti in PLAN.md.
 
 La patch `1.12.5` corregge dipendenze transitive di sviluppo e packaging. Gli override selezionati per major sostituiscono `tar` 7 con `8.1.2` e `minimatch` 9 e 10 con `11.0.10`. Il lockfile include anche `joi 18.3.2` tramite `wait-on` e `cross-spawn 7.1.2` dalla PR #54. Le occorrenze dei major interessati sono nella toolchain di packaging. Le [note di release](docs/release-notes/v1.12.5.md) indicano le verifiche eseguite e il rinvio della prova manuale Windows.
 
@@ -109,7 +111,7 @@ La UI esplicita l'uso del fallback safeStorage. In Linux la protezione dipende d
 
 ## English
 
-Source version `1.12.5`. Available packages are listed in [GitHub Releases](https://github.com/gloutchov/TrueDrawing/releases).
+Source version `1.12.6`. Available packages are listed in [GitHub Releases](https://github.com/gloutchov/TrueDrawing/releases).
 
 This document describes the planned security model for True Drawing. The current version uses Electron with `contextIsolation`, disabled renderer `nodeIntegration`, a dedicated preload exposing only controlled IPC APIs, renderer sandboxing, Content Security Policy, and image generation and saves handled by the main process with no direct renderer access to filesystem or secret storage.
 
@@ -162,6 +164,8 @@ The renderer's `beforeunload` veto for modified documents is handled in the main
 Save completion compares the current document with the one actually saved: edits made while waiting remain unsaved. Cancellation, errors and autosave do not authorize data loss. Explicit discard can still lose changes since the last save; autosave does not guarantee recovery of the most recent edits.
 
 ### Distribution
+
+The `1.12.6` maintenance update pins Electron `45.8.2` and updates UI and development dependencies. Targeted overrides preserve compatible semver majors (5.7.3/6.3.2/7.8.6), tar 8.2.2, minimatch 11.0.31 and js-yaml 4.3.3; the full local audit reports zero findings, with no exceptions. No changes to IPC, network handling, secrets or project format. PLAN.md records the macOS package checks and Windows limitations.
 
 The `1.12.5` patch addresses transitive development and packaging dependencies. Overrides limited to the affected major ranges replace `tar` 7 with `8.1.2` and `minimatch` 9 and 10 with `11.0.10`. The lockfile also resolves `joi 18.3.2` through `wait-on` and includes `cross-spawn 7.1.2` from PR #54. The affected major versions occur in the packaging toolchain. The [release notes](docs/release-notes/v1.12.5.md) record the completed checks and the deferred manual Windows test.
 

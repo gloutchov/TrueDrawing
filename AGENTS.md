@@ -6,9 +6,9 @@ Questo file definisce le regole operative da seguire durante lo sviluppo di True
 
 - Ultima milestone completata: C34 - Aggiornamento Electron e allineamento React.
 - Patch applicativa precedente: `1.12.4` - Electron fissato a `45.4.1`.
-- Versione sorgente: `1.12.5`. Le pubblicazioni e i pacchetti sono elencati nelle [GitHub Releases](https://github.com/gloutchov/TrueDrawing/releases).
+- Versione sorgente: `1.12.6`. Le pubblicazioni e i pacchetti sono elencati nelle [GitHub Releases](https://github.com/gloutchov/TrueDrawing/releases).
 - Branch stabile: `main`.
-- Milestone corrente: nessuna; C34 completata con CI e checkpoint verificati nel processo di chiusura.
+- Stato manutenzione dipendenze del 01/01/2027: M35/C35 e checkpoint documentati in PLAN.md; non attestare release prima del workflow autorizzato.
 - Patch Electron: PR #48 integrata e release `v1.12.4` pubblicata; PR Dependabot #44 chiusa come superata.
 - Manutenzione successiva: PR #45 (Lucide), #46 (toolchain), #43 (GitHub Actions) e #49 (landing) integrate su `main`; nessuna nuova release binaria.
 - Manutenzione Dependabot #52/#53: Lucide `1.79.0`, Vitest `5.1.2`, typescript-eslint `8.74.0`, tipi Node `26.6.11` e React `19.3.3`. Il peer TypeScript resta `>=4.8.4 <6.1.0`.
