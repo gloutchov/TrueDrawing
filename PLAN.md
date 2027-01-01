@@ -8,12 +8,12 @@ Le prove confermate dal progettista su Windows e macOS restano riferite a `v1.12
 
 - Versione sorgente: `1.12.6` (candidata).
 - Branch stabile: `main`.
-- Ultima milestone completata: `C34 - Aggiornamento Electron e allineamento React`.
+- Ultima milestone in chiusura: `C35 - Manutenzione dipendenze e sicurezza`, dopo C34; CI e release da verificare.
 - Patch applicativa precedente: `v1.12.4 - Electron 45.4.1`, PR #48 integrata; PR Dependabot #44 chiusa come superata.
 - Ultima manutenzione documentale: allineamento alla release pubblicata e alle PR integrate, senza modifica della versione o nuova pubblicazione binaria.
 - Release precedente: [`v1.12.4`](https://github.com/gloutchov/TrueDrawing/releases/tag/v1.12.4), pubblicata con 10 asset Windows x64/macOS arm64 non firmati, note bilingui e manifest SHA-256.
 - Patch di sicurezza `v1.12.5`: pacchetti Windows x64 e macOS arm64 dal workflow Release e verifica manuale Windows rimandata su indicazione del progettista.
-- Milestone corrente in sviluppo: M35 - Manutenzione dipendenze; C34 completata.
+- Milestone C35 approvata; CI remota e distribuzione 1.12.6 da verificare.
 
 ## Obiettivo della fase post release
 
@@ -928,12 +928,14 @@ The `v1.12.5` patch updates development and packaging dependencies. Overrides li
 | 2026-11-24 | Prezzo gratuito sulla landing | 1.12.4 | `patch/landing-free-price` | Completata: PR #49 integrata | Prezzo Gratis/Free, nota costi AI e link latest; CI PR/main e Pages verdi sul commit `3b26a0b6933a13293776b532c488edabf9cb9b8b`. |
 | 2026-11-24 | Allineamento documentale e rinvio release | 1.12.4 | `patch/docs-release-status` | Decisione del progettista registrata | Stato release, PR successive, note bilingui e limiti delle verifiche allineati. Attendere ulteriori fix prima della prossima pubblicazione; versione e tag invariati. |
 
-## M35 - Manutenzione dipendenze e sicurezza (`1.12.6`)
+## C35 - Manutenzione dipendenze e sicurezza (`1.12.6`)
 
 - Branch `milestone/35-dependency-maintenance`; base `1f5d31c390784bd1dcb3cc9a3aff5896352a3e77`; incremento patch, checkpoint previsto `milestone/C35`. Integrare in un unico lock le PR #58 (Electron 45.8.2), #59 (Lucide 1.96.0), #60 (otto aggiornamenti dev inclusi Vite 8.4.6 e plugin React 6.4.0). Nessuna modifica alla logica dell'app, formato progetto, rete o permessi. Chiudere le PR originali solo dopo integrazione verificata.
 - Audit completo della baseline del 01/01/2027: 11 nodi segnalati (2 high, 7 moderate, 2 low), inclusi effetti transitivi in electron-builder; non sono 11 exploit indipendenti né prova di esposizione runtime. Dopo le PR risultavano 12 nodi. Correzioni mirate nel lock e negli override: `tar@7` resta sul major già adottato e passa a `8.2.2` (copre anche GHSA-h4px-73qx-fmc4), `minimatch` degli intervalli interessati 9–11 passa a `11.0.31`, con `@isaacs/nonrecursive-glob-match 1.1.15`; `semver` conserva i major 5/6/7 a `5.7.3`, `6.3.2`, `7.8.6`; `js-yaml 4.3.3`. Nessun `npm audit fix --force`; non abbassare electron-builder per aggirare gli advisory. Node 22 compatibile. Audit completo finale zero, incluse dev.
 - Test locali su macOS Apple Silicon, Node 22.22.2/npm 10.9.11: installazione pulita `npm ci`, lint, 130 test in 25 file, build TypeScript/Vite e audit completo zero. Packaging nativo ARM64 DMG/ZIP non firmato riuscito; 5 file di distribuzione/checksum locali verificati. Contenuto ASAR: renderer, main/preload JS e config identici alla build; i soli `.d.ts` esclusi come previsto. Nessuna corrispondenza per directory dati, file `.env` o progetti `.tdraw` nell'elenco. Smoke sul pacchetto con Playwright QA separato e profilo isolato verificato: Electron 45.8.2/app 1.12.6, tratto sintetico, Undo/Redo, due layer, salvataggio/rilettura `.tdraw` tramite IPC reale, export canvas PNG e WebP verificati. Dialoghi di file simulati nell'app di prova; nessun dato, chiave o generazione AI reale. Nessuna prova fisica Windows o penna; CI remota e verifica release necessarie prima della distribuzione.
 - Acceptance / Accettazione: preserve the existing drawing project format and app behavior; all intended dependency versions, full clean audit and real packaged synthetic drawing workflow; CI on main and verified distribution artifacts if the owner authorizes a release. / Nessun cambio al formato dei disegni o alla sicurezza IPC. Release binaria solo dopo autorizzazione esplicita, senza modifiche alla landing.
+
+**Chiusura approvata / Approved closure (01/01/2027).** Il progettista ha approvato `fa642de1b5a4a667fac8d9ab47141f58b198a628` e autorizzato PR, CI, merge, tag, release e chiusura delle PR sostituite. Questa modifica della sola voce del piano non cambia sorgenti, dipendenze o versione. / Owner approved the frozen candidate and publication; only PLAN changes here, with unchanged source, dependencies and version. Remote CI and release asset checks remain mandatory.
 
 ## Checklist di chiusura milestone
 
