@@ -236,9 +236,9 @@ truedrawing/
 
 ## Stato attuale
 
-- Versione sorgente: `1.12.5`. La release precedente `v1.12.4` è sul commit `f797e01e8a1c2888bca51b2d12e7e1bf3c1ea4a3`.
+- Versione sorgente: `1.12.6`. La release precedente `v1.12.4` è sul commit `f797e01e8a1c2888bca51b2d12e7e1bf3c1ea4a3`.
 - Ultima milestone completata: C34 - Aggiornamento Electron e allineamento React.
-- Milestone corrente: nessuna; C34 completata.
+- Stato manutenzione dipendenze M35/C35: vedere PLAN.md (nessun nuovo modulo).
 - Stato milestone: checkpoint `milestone/C34` e tag `v1.12.3` invariati sul commit `9f9c2cc7fa2915593e13103c0c87458b23e813c0`; la successiva patch Electron e' distribuita con `v1.12.4`.
 - Dipendenze del sorgente: Electron `45.4.1` esatto, React/React DOM `19.3.1`, Lucide `1.79.0`, Vite `8.3.8`, Vitest `5.1.2`, typescript-eslint `8.74.0`, electron-builder `26.18.0`; struttura e responsabilita' dei moduli invariate. Nessun modulo nativo dell'app.
 - La patch `1.12.5` comprende gli aggiornamenti integrati dopo `v1.12.4`. Gli override in `package.json` selezionano solo i major interessati (`tar` 7 e `minimatch` 9 e 10), presenti nella toolchain `electron-builder`.
